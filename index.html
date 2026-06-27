@@ -164,6 +164,10 @@
     color:var(--text);font-size:15px;padding:12px;font-family:inherit;resize:vertical}
   .modal .row{display:flex;gap:10px;margin-top:8px}
   .modal .row .btn{flex:1;justify-content:center;height:50px}
+  .pseg{display:flex;gap:8px;margin:2px 0 14px}
+  .pseg button{flex:1;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer}
+  .pseg button:active{transform:scale(.98)}
+  .pseg button.on{background:rgba(61,189,208,.14);border-color:var(--accent);color:var(--text)}
   .presets{display:flex;flex-wrap:wrap;gap:7px;margin:-4px 0 16px}
   .preset{font-size:12px;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);
     color:var(--muted);cursor:pointer}
@@ -199,7 +203,7 @@
   <span class="docname" id="docname">No document</span>
   <div class="spacer"></div>
   <div class="pager">
-    <button class="iconbtn" id="prevPage" title="Previous page">${''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="iconbtn" id="prevPage" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
     <span class="pg mono" id="pageLabel">— / —</span>
     <button class="iconbtn" id="nextPage" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
   </div>
@@ -219,15 +223,19 @@
   <div class="tool" data-tool="select"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l6.5 16 2.3-6.2 6.2-2.3z"/></svg><span class="tip">Select / move / edit</span></div>
   <div class="tool" data-tool="calibrate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6 12 12-6 6z"/><path d="M9 5l2 2M12 8l2 2M15 11l2 2M6 8l1 1"/></svg><span class="tip">Calibrate scale</span></div>
   <div class="tool active" data-tool="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="4" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="4" r="1.6" fill="currentColor"/></svg><span class="tip">Measure line</span></div>
+  <div class="tool" data-tool="dline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="4"/></svg><span class="tip">Straight line (snaps level / plumb)</span></div>
   <div class="tool" data-tool="rect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span class="tip">Box / area</span></div>
   <div class="tool" data-tool="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="12" x2="20" y2="12"/></svg><span class="tip">Circle / area</span></div>
   <div class="tool" data-tool="poly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 6-3.5 11h-11L3 9z"/></svg><span class="tip">Polygon area</span></div>
   <div class="tool" data-tool="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="11 5 19 5 19 13"/></svg><span class="tip">Arrow</span></div>
   <div class="tool" data-tool="ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-2 7-5l8-8a2.1 2.1 0 0 0-3-3l-8 8c-3 3-4 4-5 7z"/><path d="M14 6l3 3"/></svg><span class="tip">Freehand ink</span></div>
+  <div class="tool" data-tool="highlight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16l4-9 4 2-4 9z"/><path d="M11 7l4 2"/></svg><span class="tip">Highlighter</span></div>
+  <div class="tool" data-tool="cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-1-7.9 5 5 0 0 1 9.6-1.6A3.5 3.5 0 0 1 18 18z"/></svg><span class="tip">Revision cloud</span></div>
   <div class="tool" data-tool="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 7 5 5 19 5 19 7"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="9" y1="19" x2="15" y2="19"/></svg><span class="tip">Text note</span></div>
   <div class="railsep"></div>
   <div class="tool warn" data-tool="erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l7-7 6 6-5 5H8z"/><path d="M9 20h11"/></svg><span class="tip">Erase</span></div>
   <div class="tool" data-act="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="tip">Undo</span></div>
+  <div class="tool" data-act="redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg><span class="tip">Redo</span></div>
   <div class="tool" data-act="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg><span class="tip">Clear page</span></div>
   <div class="tool" data-act="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="tip">Export</span></div>
 </div>
@@ -335,11 +343,12 @@
     <p class="desc">A measuring & markup tool for plans — built for iPad and Apple Pencil.</p>
     <ul class="help-list">
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6 12 12-6 6z"/></svg></span><div><b>Calibrate first.</b> Pick the Calibrate tool, draw a line along something of known length (a dimension string, a known wall), and enter the real feet & inches. Do this once per sheet.</div></li>
-      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg></span><div><b>Measure to scale.</b> Line, box, circle, and polygon tools read out live in feet-and-inches and square feet as you draw with the Pencil.</div></li>
-      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-2 7-5l8-8a2.1 2.1 0 0 0-3-3l-8 8c-3 3-4 4-5 7z"/></svg></span><div><b>Mark up.</b> Freehand ink (pressure-sensitive), arrows, and text notes for comments and redlines.</div></li>
+      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg></span><div><b>Measure to scale.</b> Line, box, circle, and polygon tools read out live in feet-and-inches and square feet as you draw. Dimension labels sit beside the line (never on it) and stay a sensible size as you zoom in and out.</div></li>
+      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg></span><div><b>Straight line &amp; redlines.</b> The straight-line tool draws clean lines (no dimension) and snaps to level / plumb / 45° — great for drawing corrections. Add a revision cloud around an area to flag, and a highlighter to emphasize.</div></li>
+      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-2 7-5l8-8a2.1 2.1 0 0 0-3-3l-8 8c-3 3-4 4-5 7z"/></svg></span><div><b>Mark up.</b> Freehand ink (pressure-sensitive), arrows, and text notes for comments. <b>Undo</b> and <b>Redo</b> step through your changes on the page.</div></li>
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span><div><b>Navigate.</b> One finger pans, two fingers pinch-zoom. The Pencil always draws — rest your palm freely.</div></li>
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l6.5 16 2.3-6.2 6.2-2.3z"/></svg></span><div><b>Select &amp; edit.</b> Pick the Select tool, tap any markup to grab it, drag to move, or drag its handles to resize. Change its color or width from the top bar, or duplicate / delete it.</div></li>
-      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/></svg></span><div><b>Export.</b> Save as a PNG, a full <b>annotated PDF</b> of every page, or a <b>to-scale PDF sized for 12×18 paper</b> with a printed scale bar — print at 100% to measure to scale.</div></li>
+      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/></svg></span><div><b>Export.</b> Save as a PNG, a full <b>annotated PDF</b> of every page, or a <b>to-scale PDF for 8.5×11 or 12×18 paper</b> with a printed scale bar — choose the paper size in the print dialog, and print at 100% / Actual Size to measure.</div></li>
     </ul>
     <div class="note">Add to Home Screen (Share menu in Safari) to launch full-screen like an app. Your documents and markups stay on this iPad.</div>
     <div class="row"><button class="btn primary" id="helpClose" style="flex:1;justify-content:center">Got it</button></div>
@@ -353,7 +362,7 @@
     <p class="desc">Choose how to save your work. PDFs keep everything in one file you can share, archive, or print.</p>
     <button class="exp-opt" id="expPNG"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><div class="tx"><b>PNG image</b><span>This sheet with markups, as a high-resolution image.</span></div></button>
     <button class="exp-opt" id="expPDFdoc"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/></svg></span><div class="tx"><b>Annotated PDF — all pages</b><span>The whole document with your markups burned in, at original sheet size.</span></div></button>
-    <button class="exp-opt" id="expPDF1218"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6 12 12-6 6z"/><path d="M9 5l2 2M12 8l2 2M15 11l2 2"/></svg></span><div class="tx"><b>Print to 12 × 18 paper (to scale)</b><span>Fit-to-sheet, exact half-size, or exact full-size — markups stay crisp vector. Print at 100% to measure.</span></div></button>
+    <button class="exp-opt" id="expPDF1218"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6 12 12-6 6z"/><path d="M9 5l2 2M12 8l2 2M15 11l2 2"/></svg></span><div class="tx"><b>Print to scale — 8.5 × 11 or 12 × 18</b><span>Fit-to-sheet, exact half-size, or exact full-size — markups stay crisp vector. Print at 100% to measure.</span></div></button>
     <div class="row"><button class="btn" id="expCancel" style="flex:1;justify-content:center">Cancel</button></div>
   </div>
 </div>
@@ -361,12 +370,16 @@
 <!-- ===== Scale-choice modal (for 12x18 print) ===== -->
 <div class="scrim" id="scaleScrim">
   <div class="modal">
-    <h2>Print to 12 × 18</h2>
+    <h2>Print to scale</h2>
+    <div class="pseg">
+      <button id="paperLetter">8.5 × 11</button>
+      <button id="paperTabloid" class="on">12 × 18</button>
+    </div>
     <p class="desc" id="scSheet">&nbsp;</p>
     <button class="exp-opt" id="scFit"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><div class="tx"><b>Fit to one sheet</b><span id="scFitHint">…</span></div></button>
     <button class="exp-opt" id="scHalf"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><text x="12" y="10" font-size="6" text-anchor="middle" fill="currentColor" stroke="none">½</text></svg></span><div class="tx"><b>Half size — exact 1:2</b><span id="scHalfHint">…</span></div></button>
     <button class="exp-opt" id="scFull"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><div class="tx"><b>Full size — exact 1:1</b><span id="scFullHint">…</span></div></button>
-    <p class="desc" style="margin-top:2px">Half- and full-size sheets larger than 12×18 print across several pages with crop marks — tile and tape them.</p>
+    <p class="desc" style="margin-top:2px">Sheets larger than the paper print across several pages with crop marks — tile and tape them. Always print at 100% / Actual Size.</p>
     <div class="row"><button class="btn" id="scBack" style="flex:1;justify-content:center">Back</button></div>
   </div>
 </div>
@@ -412,6 +425,13 @@
   let strokeW = WIDTHS[1];
   let tool = "line";
   let fingerDraw = false;
+
+  // print paper choice for the to-scale export
+  const PAPERS = { letter:{long:792, short:612, label:"8.5 × 11"}, tabloid:{long:1296, short:864, label:"12 × 18"} };
+  let scalePaper = "tabloid";       // 'letter' | 'tabloid'
+
+  // per-page undo/redo history (reset when a page loads)
+  let hist = { stack:[], idx:-1 };
 
   // gesture/drawing scratch
   let drawing = null;             // current shape being drawn with pen
@@ -508,9 +528,9 @@
     }
   }
 
-  async function renderPage(fit){
+  async function renderPage(fit, revive){
     if (!pdfDoc) return;
-    selected=null; updateSelBar();
+    if (!revive){ selected=null; updateSelBar(); }
     const p = await pdfDoc.getPage(page.num);
     const base = p.getViewport({scale:1});
     page.widthPt = base.width; page.heightPt = base.height;
@@ -534,6 +554,7 @@
     // load this page's markups
     cur = pageCache[page.num] || { feetPerPt:null, annotations:[] };
     pageCache[page.num] = cur;
+    if (!revive) resetHistory();
 
     if (fit) fitPage();
     updateScaleChip();
@@ -589,17 +610,17 @@
   function renderAnno(){
     annoCtx.setTransform(DPR,0,0,DPR,0,0);
     annoCtx.clearRect(0,0,stage.clientWidth,stage.clientHeight);
-    drawScene(annoCtx, view, 1, cur.annotations, cur.feetPerPt);
+    drawScene(annoCtx, view, 1, cur.annotations, cur.feetPerPt, labelScale(view.zoom));
   }
 
   // draw committed annotations using a given view & width scale.
   // annos/fp default to the current page when omitted (so on-screen calls stay simple);
   // export passes them explicitly to render any page at any resolution.
-  function drawScene(ctx, vw, wscale, annos, fp){
+  function drawScene(ctx, vw, wscale, annos, fp, lscale){
     const T = (x,y) => [x*vw.zoom + vw.panX, y*vw.zoom + vw.panY];
     const list = annos || cur.annotations;
     const f = (fp === undefined ? cur.feetPerPt : fp);
-    for (const a of list) drawAnno(ctx, a, T, vw.zoom, wscale, f);
+    for (const a of list) drawAnno(ctx, a, T, vw.zoom, wscale, f, lscale);
   }
 
   function rr(ctx,x,y,w,h,r){
@@ -627,8 +648,9 @@
     ctx.fillText(text, x, y+0.5*S);
   }
 
-  function drawAnno(ctx, a, T, zoom, wscale, fp){
+  function drawAnno(ctx, a, T, zoom, wscale, fp, lscale){
     const S = wscale || 1;
+    const LS = (lscale === undefined ? S : lscale);   // label scale (separate from stroke)
     const w = (a.width || strokeW) * S;
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.strokeStyle = a.color || color;
@@ -637,20 +659,27 @@
     const f = (fp === undefined ? cur.feetPerPt : fp);
 
     if (a.type === "ink"){
+      ctx.save();
+      if (a.hl){ ctx.globalAlpha = 0.30; ctx.lineWidth = (a.width || strokeW) * S * 4.5; }
       ctx.beginPath();
       a.pts.forEach((p,i)=>{ const [sx,sy]=T(p[0],p[1]); i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy); });
       ctx.stroke();
+      ctx.restore();
     }
-    else if (a.type === "line" || a.type === "calibrate"){
+    else if (a.type === "line" || a.type === "dline" || a.type === "calibrate"){
       const [x1,y1]=T(a.x1,a.y1), [x2,y2]=T(a.x2,a.y2);
       if (a.type==="calibrate"){ ctx.setLineDash([7*S,5*S]); ctx.strokeStyle = "#3DBDD0"; }
       ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
       ctx.setLineDash([]);
-      endcap(ctx,x1,y1,w); endcap(ctx,x2,y2,w);
+      if (a.type!=="dline"){ endcap(ctx,x1,y1,w); endcap(ctx,x2,y2,w); }
       if (a.type==="line"){
         const dpt = Math.hypot(a.x2-a.x1, a.y2-a.y1);
         const txt = f ? fmtFeet(dpt*f) : "(set scale)";
-        drawLabel(ctx, txt, (x1+x2)/2, (y1+y2)/2 - 14*S, !f, S);
+        // float the label off the line along its perpendicular, so it never covers the line
+        let nx=-(y2-y1), ny=(x2-x1); const nl=Math.hypot(nx,ny)||1; nx/=nl; ny/=nl;
+        if (ny>0){ nx=-nx; ny=-ny; }
+        const off = 13*LS;
+        drawLabel(ctx, txt, (x1+x2)/2 + nx*off, (y1+y2)/2 + ny*off, !f, LS);
       }
     }
     else if (a.type === "arrow"){
@@ -664,6 +693,12 @@
       ctx.lineTo(x2 - hl*Math.cos(ang+0.4), y2 - hl*Math.sin(ang+0.4));
       ctx.stroke();
     }
+    else if (a.type === "cloud"){
+      const [x1,y1]=T(a.x,a.y), [x2,y2]=T(a.x+a.w, a.y+a.h);
+      const rx=Math.min(x1,x2), ry=Math.min(y1,y2), rw=Math.abs(x2-x1), rh=Math.abs(y2-y1);
+      const pts=cloudPolyline(rx,ry,rw,rh, cloudRadius(rw,rh,S), 8);
+      if (pts.length>1){ ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke(); }
+    }
     else if (a.type === "rect"){
       const [x1,y1]=T(a.x,a.y), [x2,y2]=T(a.x+a.w, a.y+a.h);
       const rx=Math.min(x1,x2), ry=Math.min(y1,y2), rw=Math.abs(x2-x1), rh=Math.abs(y2-y1);
@@ -671,11 +706,11 @@
       ctx.save(); ctx.globalAlpha = 0.10; ctx.fillRect(rx,ry,rw,rh); ctx.restore();
       if (f){
         const wft = Math.abs(a.w)*f, hft = Math.abs(a.h)*f, area = wft*hft;
-        drawLabel(ctx, fmtFeet(wft), rx+rw/2, ry - 12*S, false, S);
-        drawLabel(ctx, fmtFeet(hft), rx - 2*S, ry+rh/2, false, S);
-        drawLabel(ctx, fmtArea(area)+fmtAcres(area), rx+rw/2, ry+rh/2, true, S);
+        drawLabel(ctx, fmtFeet(wft), rx+rw/2, ry - 12*LS, false, LS);
+        drawLabel(ctx, fmtFeet(hft), rx - 2*LS, ry+rh/2, false, LS);
+        drawLabel(ctx, fmtArea(area)+fmtAcres(area), rx+rw/2, ry+rh/2, true, LS);
       } else {
-        drawLabel(ctx, "(set scale)", rx+rw/2, ry+rh/2, true, S);
+        drawLabel(ctx, "(set scale)", rx+rw/2, ry+rh/2, true, LS);
       }
     }
     else if (a.type === "circle"){
@@ -684,8 +719,8 @@
       ctx.save(); ctx.globalAlpha = 0.10; ctx.fill(); ctx.restore();
       if (f){
         const dia = a.r*2*f, area = Math.PI*Math.pow(a.r*f,2);
-        drawLabel(ctx, "⌀ "+fmtFeet(dia), cx, cy-10*S, false, S);
-        drawLabel(ctx, fmtArea(area), cx, cy+12*S, true, S);
+        drawLabel(ctx, "⌀ "+fmtFeet(dia), cx, cy-10*LS, false, LS);
+        drawLabel(ctx, fmtArea(area), cx, cy+12*LS, true, LS);
       }
     }
     else if (a.type === "poly"){
@@ -699,24 +734,24 @@
         const area = Math.abs(shoelace(a.pts))*f*f;
         const c = centroid(a.pts); const [cx,cy]=T(c[0],c[1]);
         const per = perimeter(a.pts, true)*f;
-        drawLabel(ctx, fmtArea(area)+fmtAcres(area), cx, cy-9*S, true, S);
-        drawLabel(ctx, "P "+fmtFeet(per), cx, cy+13*S, false, S);
+        drawLabel(ctx, fmtArea(area)+fmtAcres(area), cx, cy-9*LS, true, LS);
+        drawLabel(ctx, "P "+fmtFeet(per), cx, cy+13*LS, false, LS);
       }
     }
     else if (a.type === "text"){
       const [x,y]=T(a.x,a.y);
-      const fs = 14*S;
+      const fs = 14*LS;
       ctx.font = "500 "+fs+"px -apple-system,system-ui,sans-serif";
       const lines = a.text.split("\n");
       let maxw = 0; lines.forEach(l=>maxw=Math.max(maxw, ctx.measureText(l).width));
-      const padX=10*S, padY=8*S, lh=fs*1.35;
+      const padX=10*LS, padY=8*LS, lh=fs*1.35;
       const bw = maxw+padX*2, bh = lines.length*lh + padY*2;
       // leader dot
-      ctx.beginPath(); ctx.arc(x,y,4*S,0,Math.PI*2); ctx.fillStyle=a.color||color; ctx.fill();
-      const bx = x+10*S, by = y-bh-6*S;
-      rr(ctx,bx,by,bw,bh,9*S);
+      ctx.beginPath(); ctx.arc(x,y,4*LS,0,Math.PI*2); ctx.fillStyle=a.color||color; ctx.fill();
+      const bx = x+10*LS, by = y-bh-6*LS;
+      rr(ctx,bx,by,bw,bh,9*LS);
       ctx.fillStyle="rgba(20,24,31,.95)"; ctx.fill();
-      ctx.lineWidth=1.2*S; ctx.strokeStyle=a.color||color; ctx.stroke();
+      ctx.lineWidth=1.2*LS; ctx.strokeStyle=a.color||color; ctx.stroke();
       ctx.fillStyle="#fff"; ctx.textAlign="left"; ctx.textBaseline="top";
       lines.forEach((l,i)=> ctx.fillText(l, bx+padX, by+padY+i*lh));
     }
@@ -729,17 +764,66 @@
   function centroid(pts){ let x=0,y=0; pts.forEach(p=>{x+=p[0];y+=p[1];}); return [x/pts.length, y/pts.length]; }
   function perimeter(pts, closed){ let s=0; for(let i=0;i<pts.length-(closed?0:1);i++){ const a=pts[i], b=pts[(i+1)%pts.length]; s+=Math.hypot(a[0]-b[0],a[1]-b[1]); } return s; }
 
+  // ---- undo / redo history (per loaded page, annotations only) ----
+  function cloneAnnos(a){ return JSON.parse(JSON.stringify(a||[])); }
+  function resetHistory(){ hist = { stack:[ cloneAnnos(cur.annotations) ], idx:0 }; updateUndoRedo(); }
+  function pushHistory(){
+    if (!hist.stack.length){ resetHistory(); }
+    if (hist.idx < hist.stack.length-1) hist.stack = hist.stack.slice(0, hist.idx+1);
+    hist.stack.push(cloneAnnos(cur.annotations));
+    if (hist.stack.length > 80) hist.stack.shift();
+    hist.idx = hist.stack.length-1;
+    updateUndoRedo();
+  }
+  function undo(){
+    if (hist.idx <= 0) return;
+    hist.idx--; cur.annotations = cloneAnnos(hist.stack[hist.idx]);
+    selected=null; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage(); updateUndoRedo();
+  }
+  function redo(){
+    if (hist.idx >= hist.stack.length-1) return;
+    hist.idx++; cur.annotations = cloneAnnos(hist.stack[hist.idx]);
+    selected=null; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage(); updateUndoRedo();
+  }
+  function updateUndoRedo(){
+    const u=document.querySelector('[data-act="undo"]'), r=document.querySelector('[data-act="redo"]');
+    if(u) u.style.opacity = hist.idx>0 ? "1" : ".35";
+    if(r) r.style.opacity = hist.idx < hist.stack.length-1 ? "1" : ".35";
+  }
+
+  // ---- measurement label scaling: shrink when zoomed out, cap when zoomed in ----
+  function labelScale(z){ return Math.max(0.62, Math.min(1.15, z)); }
+
+  // ---- revision cloud: scalloped outline around a rectangle ----
+  function cloudPolyline(x,y,w,h,r,steps){
+    const pts=[]; const E=[[x,y,x+w,y],[x+w,y,x+w,y+h],[x+w,y+h,x,y+h],[x,y+h,x,y]];
+    const cx=x+w/2, cy=y+h/2;
+    for (const [ax,ay,bx,by] of E){
+      const len=Math.hypot(bx-ax,by-ay); if(len<1) continue;
+      const ux=(bx-ax)/len, uy=(by-ay)/len; let nx=uy, ny=-ux;
+      const mx=(ax+bx)/2, my=(ay+by)/2; if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny;}
+      const n=Math.max(1,Math.round(len/(2*r))), bw=len/n, br=bw/2;
+      for (let i=0;i<n;i++){
+        const cxp=ax+ux*(i*bw+br), cyp=ay+uy*(i*bw+br);
+        for (let t=0;t<=steps;t++){ const th=Math.PI*t/steps; pts.push([cxp-ux*br*Math.cos(th)+nx*br*Math.sin(th), cyp-uy*br*Math.cos(th)+ny*br*Math.sin(th)]); }
+      }
+    }
+    return pts;
+  }
+  function cloudRadius(w,h,unit){ let r=Math.min(Math.abs(w),Math.abs(h))/6; r=Math.max(7*unit, Math.min(r, 16*unit)); return (r>2)?r:Math.max(4,7*unit); }
+
   // ===================================================================
   //  Live drawing layer
   // ===================================================================
   function clearLive(){ liveCtx.setTransform(DPR,0,0,DPR,0,0); liveCtx.clearRect(0,0,stage.clientWidth,stage.clientHeight); }
   function renderLive(){
     clearLive();
-    if (drawing) drawAnno(liveCtx, drawing, toScreen, view.zoom, 1, cur.feetPerPt);
+    const ls = labelScale(view.zoom);
+    if (drawing) drawAnno(liveCtx, drawing, toScreen, view.zoom, 1, cur.feetPerPt, ls);
     if (polyDraft && polyDraft.pts.length){
-      drawAnno(liveCtx, {type:"poly", pts:polyDraft.pts, closed:false, color, width:strokeW}, toScreen, view.zoom, 1, cur.feetPerPt);
+      drawAnno(liveCtx, {type:"poly", pts:polyDraft.pts, closed:false, color, width:strokeW}, toScreen, view.zoom, 1, cur.feetPerPt, ls);
     }
-    if (tempCalibLine) drawAnno(liveCtx, tempCalibLine, toScreen, view.zoom, 1, cur.feetPerPt);
+    if (tempCalibLine) drawAnno(liveCtx, tempCalibLine, toScreen, view.zoom, 1, cur.feetPerPt, ls);
     if (tool==="select" && selected) drawSelectionHandles(liveCtx, selected);
   }
 
@@ -761,7 +845,7 @@
       hudK.textContent="Circle";
       hudBig.textContent = fp ? ("⌀ "+fmtFeet(a.r*2*fp)) : "set scale";
       hudSub.textContent = fp ? fmtArea(Math.PI*Math.pow(a.r*fp,2)) : "";
-    } else if (a.type==="arrow" || a.type==="ink"){
+    } else if (a.type==="arrow" || a.type==="ink" || a.type==="dline" || a.type==="cloud"){
       hud.style.display="none";
     }
   }
@@ -891,6 +975,16 @@
   function clampZoom(z){ return Math.max(fitZoom*0.4, Math.min(fitZoom*30, Math.max(0.01, z))); }
 
   // ---- drawing lifecycle ----
+  // snap a line's endpoint to level / plumb / 45° when close
+  function applyOrtho(d){
+    const dx=d.x2-d.x1, dy=d.y2-d.y1; const len=Math.hypot(dx,dy); if(len<1) return;
+    let ang=Math.atan2(dy,dx);
+    const step=Math.PI/4; const snapped=Math.round(ang/step)*step;
+    if (Math.abs(((ang-snapped+Math.PI)%(2*Math.PI))-Math.PI) < 0.14){   // within ~8°
+      d.x2 = d.x1 + len*Math.cos(snapped);
+      d.y2 = d.y1 + len*Math.sin(snapped);
+    }
+  }
   function startDraw(px,py,sx,sy,e){
     const pr = (e && e.pressure) ? e.pressure : 0.5;
     if (tool==="poly"){
@@ -903,14 +997,20 @@
     if (tool==="erase"){ eraseAt(sx,sy); return; }
     if (tool==="ink"){
       drawing={type:"ink", pts:[[px,py]], color, width: strokeW*(0.6+pr*0.9)};
+    } else if (tool==="highlight"){
+      drawing={type:"ink", hl:true, pts:[[px,py]], color, width: strokeW};
     } else if (tool==="calibrate"){
       drawing={type:"calibrate", x1:px,y1:py,x2:px,y2:py, color:"#3DBDD0", width:2};
     } else if (tool==="line"){
       drawing={type:"line", x1:px,y1:py,x2:px,y2:py, color, width:strokeW};
+    } else if (tool==="dline"){
+      drawing={type:"dline", x1:px,y1:py,x2:px,y2:py, color, width:strokeW};
     } else if (tool==="arrow"){
       drawing={type:"arrow", x1:px,y1:py,x2:px,y2:py, color, width:strokeW};
     } else if (tool==="rect"){
       drawing={type:"rect", x:px,y:py,w:0,h:0, _ox:px,_oy:py, color, width:strokeW};
+    } else if (tool==="cloud"){
+      drawing={type:"cloud", x:px,y:py,w:0,h:0, _ox:px,_oy:py, color, width:strokeW};
     } else if (tool==="circle"){
       drawing={type:"circle", cx:px,cy:py,r:0, color, width:strokeW};
     }
@@ -929,7 +1029,9 @@
       if (Math.hypot(sx-lsx, sy-lsy) >= 1.6) drawing.pts.push([px,py]);
     } else if (drawing.type==="line"||drawing.type==="arrow"||drawing.type==="calibrate"){
       drawing.x2=px; drawing.y2=py;
-    } else if (drawing.type==="rect"){
+    } else if (drawing.type==="dline"){
+      drawing.x2=px; drawing.y2=py; applyOrtho(drawing);
+    } else if (drawing.type==="rect"||drawing.type==="cloud"){
       drawing.x=Math.min(drawing._ox,px); drawing.y=Math.min(drawing._oy,py);
       drawing.w=Math.abs(px-drawing._ox); drawing.h=Math.abs(py-drawing._oy);
     } else if (drawing.type==="circle"){
@@ -966,11 +1068,11 @@
     }
     // discard trivial shapes
     let keep=true;
-    if (d.type==="line"||d.type==="arrow"){ if (Math.hypot(d.x2-d.x1,d.y2-d.y1)<4) keep=false; }
-    if (d.type==="rect"){ if (d.w<3||d.h<3) keep=false; }
+    if (d.type==="line"||d.type==="arrow"||d.type==="dline"){ if (Math.hypot(d.x2-d.x1,d.y2-d.y1)<4) keep=false; }
+    if (d.type==="rect"||d.type==="cloud"){ if (d.w<3||d.h<3) keep=false; }
     if (d.type==="circle"){ if (d.r<3) keep=false; }
     if (d.type==="ink"){ if (d.pts.length<2) keep=false; }
-    if (keep){ delete d._ox; delete d._oy; cur.annotations.push(d); renderAnno(); saveCurrentPage(); }
+    if (keep){ delete d._ox; delete d._oy; cur.annotations.push(d); pushHistory(); renderAnno(); saveCurrentPage(); }
     updateHUD(null);
   }
   function renderLive2(d){ tempCalibLine=d; renderLive(); }
@@ -982,7 +1084,7 @@
       const a=cur.annotations[i]; const d=distToAnno(a,sx,sy);
       if (d<best){ best=d; idx=i; break; }
     }
-    if (idx>=0){ cur.annotations.splice(idx,1); selected=null; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage(); toast("Deleted"); }
+    if (idx>=0){ cur.annotations.splice(idx,1); pushHistory(); selected=null; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage(); toast("Deleted"); }
   }
   function distToSeg(px,py,ax,ay,bx,by){
     const dx=bx-ax, dy=by-ay; const L=dx*dx+dy*dy;
@@ -990,11 +1092,11 @@
     return Math.hypot(px-(ax+dx*t), py-(ay+dy*t));
   }
   function distToAnno(a,sx,sy){
-    if (a.type==="line"||a.type==="arrow"||a.type==="calibrate"){
+    if (a.type==="line"||a.type==="arrow"||a.type==="calibrate"||a.type==="dline"){
       const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2); return distToSeg(sx,sy,x1,y1,x2,y2);
     }
     if (a.type==="ink"){ let m=1e9; for(let i=1;i<a.pts.length;i++){ const [x1,y1]=toScreen(a.pts[i-1][0],a.pts[i-1][1]),[x2,y2]=toScreen(a.pts[i][0],a.pts[i][1]); m=Math.min(m,distToSeg(sx,sy,x1,y1,x2,y2)); } return m; }
-    if (a.type==="rect"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
+    if (a.type==="rect"||a.type==="cloud"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
       const e=[[x1,y1,x2,y1],[x2,y1,x2,y2],[x2,y2,x1,y2],[x1,y2,x1,y1]]; let m=1e9; e.forEach(s=>m=Math.min(m,distToSeg(sx,sy,s[0],s[1],s[2],s[3]))); return m; }
     if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); return Math.abs(Math.hypot(sx-cx,sy-cy)-a.r*view.zoom); }
     if (a.type==="poly"){ let m=1e9; const n=a.pts.length; for(let i=0;i<n;i++){ const p=a.pts[i],q=a.pts[(i+1)%n]; const [x1,y1]=toScreen(p[0],p[1]),[x2,y2]=toScreen(q[0],q[1]); m=Math.min(m,distToSeg(sx,sy,x1,y1,x2,y2)); } return m; }
@@ -1009,7 +1111,7 @@
   function finishPoly(){
     if (polyDraft && polyDraft.pts.length>=3){
       cur.annotations.push({type:"poly", pts:polyDraft.pts.slice(), closed:true, color, width:strokeW});
-      renderAnno(); saveCurrentPage();
+      pushHistory(); renderAnno(); saveCurrentPage();
     }
     cancelPoly();
   }
@@ -1033,7 +1135,7 @@
     return null;
   }
   function insideAnno(a,sx,sy){
-    if (a.type==="rect"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
+    if (a.type==="rect"||a.type==="cloud"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
       return sx>=Math.min(x1,x2)&&sx<=Math.max(x1,x2)&&sy>=Math.min(y1,y2)&&sy<=Math.max(y1,y2); }
     if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); return Math.hypot(sx-cx,sy-cy)<=a.r*view.zoom; }
     if (a.type==="poly" && a.closed){ return pointInPoly(sx,sy,a.pts.map(p=>toScreen(p[0],p[1]))); }
@@ -1058,9 +1160,9 @@
   }
   function getHandlesScreen(a){
     const H=[];
-    if (a.type==="line"||a.type==="arrow"){ const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2);
+    if (a.type==="line"||a.type==="arrow"||a.type==="dline"){ const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2);
       H.push({x:x1,y:y1,role:"end",idx:0},{x:x2,y:y2,role:"end",idx:1}); }
-    else if (a.type==="rect"){ const c=[[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]];
+    else if (a.type==="rect"||a.type==="cloud"){ const c=[[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]];
       c.forEach((p,i)=>{ const [sx,sy]=toScreen(p[0],p[1]); H.push({x:sx,y:sy,role:"corner",idx:i}); }); }
     else if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); H.push({x:cx,y:cy,role:"center",idx:0});
       const [rx,ry]=toScreen(a.cx+a.r,a.cy); H.push({x:rx,y:ry,role:"radius",idx:1}); }
@@ -1093,12 +1195,12 @@
   }
   function finalizeSelDrag(){
     const a=selected; if (!a) return;
-    if (a.type==="rect"){ if (a.w<2) a.w=2; if (a.h<2) a.h=2; }
+    if (a.type==="rect"||a.type==="cloud"){ if (a.w<2) a.w=2; if (a.h<2) a.h=2; }
     if (a.type==="circle"){ if (a.r<1) a.r=1; }
   }
   function translateAnno(a,dx,dy){
-    if (a.type==="line"||a.type==="arrow"||a.type==="calibrate"){ a.x1+=dx; a.y1+=dy; a.x2+=dx; a.y2+=dy; }
-    else if (a.type==="rect"){ a.x+=dx; a.y+=dy; }
+    if (a.type==="line"||a.type==="arrow"||a.type==="calibrate"||a.type==="dline"){ a.x1+=dx; a.y1+=dy; a.x2+=dx; a.y2+=dy; }
+    else if (a.type==="rect"||a.type==="cloud"){ a.x+=dx; a.y+=dy; }
     else if (a.type==="circle"){ a.cx+=dx; a.cy+=dy; }
     else if (a.type==="poly"||a.type==="ink"){ a.pts=a.pts.map(p=>[p[0]+dx,p[1]+dy]); }
     else if (a.type==="text"){ a.x+=dx; a.y+=dy; }
@@ -1108,11 +1210,11 @@
     ctx.save();
     const cyan="#3DBDD0";
     ctx.setLineDash([6,4]); ctx.lineWidth=1.5; ctx.strokeStyle=cyan;
-    if (a.type==="rect"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
+    if (a.type==="rect"||a.type==="cloud"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
       ctx.strokeRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1)); }
     else if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); ctx.beginPath(); ctx.arc(cx,cy,a.r*view.zoom,0,Math.PI*2); ctx.stroke(); }
     else if (a.type==="poly"){ ctx.beginPath(); a.pts.forEach((p,i)=>{ const [sx,sy]=toScreen(p[0],p[1]); i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy); }); if (a.closed) ctx.closePath(); ctx.stroke(); }
-    else if (a.type==="line"||a.type==="arrow"){ const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+    else if (a.type==="line"||a.type==="arrow"||a.type==="dline"){ const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
     else if (a.type==="ink"){ const b=inkBounds(a); const [x1,y1]=toScreen(b[0],b[1]),[x2,y2]=toScreen(b[2],b[3]); ctx.strokeRect(x1-4,y1-4,(x2-x1)+8,(y2-y1)+8); }
     else if (a.type==="text"){ const bb=textBoxScreen(a); if (bb) ctx.strokeRect(bb.bx,bb.by,bb.bw,bb.bh); }
     ctx.setLineDash([]);
@@ -1130,7 +1232,7 @@
     const c=JSON.parse(JSON.stringify(selected));
     const off=16/view.zoom;
     translateAnno(c,off,off);
-    cur.annotations.push(c); selected=c; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage();
+    cur.annotations.push(c); pushHistory(); selected=c; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage();
   }
   function clearSelection(){ if (selected){ selected=null; updateSelBar(); renderLive(); } }
 
@@ -1166,7 +1268,7 @@
   }
   function selectPointerUp(e){
     if (e.pointerType==="touch"){ touches.delete(e.pointerId); }
-    if (selDrag && selDrag.pid===e.pointerId){ finalizeSelDrag(); selDrag=null; saveCurrentPage(); renderAnno(); renderLive(); resetGestureRef(); return; }
+    if (selDrag && selDrag.pid===e.pointerId){ finalizeSelDrag(); selDrag=null; pushHistory(); saveCurrentPage(); renderAnno(); renderLive(); resetGestureRef(); return; }
     if (selPanning) selPanning=false;
     if (selMaybeDeselect){
       const [sx,sy]=pointerPos(e);
@@ -1239,9 +1341,11 @@
     doc.setLineWidth(wpt); doc.setLineCap('round'); doc.setLineJoin('round');
     const col=a.color||'#E5484D'; vColor(doc,col,'d'); vColor(doc,col,'f');
     const f=fp; const L=b=>Math.max(7,b*k);
-    if(a.type==='ink'){ if(a.pts.length<2)return; const [x0,y0]=M(a.pts[0][0],a.pts[0][1]); const d=[]; let px=x0,py=y0; for(let i=1;i<a.pts.length;i++){const [X,Y]=M(a.pts[i][0],a.pts[i][1]); d.push([X-px,Y-py]); px=X;py=Y;} doc.lines(d,x0,y0,[1,1],'S',false); }
+    if(a.type==='ink'){ if(a.pts.length<2)return; const [x0,y0]=M(a.pts[0][0],a.pts[0][1]); const d=[]; let px=x0,py=y0; for(let i=1;i<a.pts.length;i++){const [X,Y]=M(a.pts[i][0],a.pts[i][1]); d.push([X-px,Y-py]); px=X;py=Y;} if(a.hl){ doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.30})); doc.setLineWidth(Math.max(1,(a.width||3.5)*k*4.5)); doc.lines(d,x0,y0,[1,1],'S',false); doc.restoreGraphicsState(); doc.setLineWidth(wpt); } else { doc.lines(d,x0,y0,[1,1],'S',false); } }
+    else if(a.type==='dline'){ const [x1,y1]=M(a.x1,a.y1),[x2,y2]=M(a.x2,a.y2); doc.line(x1,y1,x2,y2); }
     else if(a.type==='line'){ const [x1,y1]=M(a.x1,a.y1),[x2,y2]=M(a.x2,a.y2); doc.line(x1,y1,x2,y2); if(f){const dp=Math.hypot(a.x2-a.x1,a.y2-a.y1); vlabel(doc,fmtFeet(dp*f),(x1+x2)/2,(y1+y2)/2-L(13)*0.9,false,L(13));} }
     else if(a.type==='arrow'){ const [x1,y1]=M(a.x1,a.y1),[x2,y2]=M(a.x2,a.y2); doc.line(x1,y1,x2,y2); const ang=Math.atan2(y2-y1,x2-x1),hl=10*k+wpt*1.5; doc.line(x2,y2,x2-hl*Math.cos(ang-0.4),y2-hl*Math.sin(ang-0.4)); doc.line(x2,y2,x2-hl*Math.cos(ang+0.4),y2-hl*Math.sin(ang+0.4)); }
+    else if(a.type==='cloud'){ const [x1,y1]=M(a.x,a.y),[x2,y2]=M(a.x+a.w,a.y+a.h); const rx=Math.min(x1,x2),ry=Math.min(y1,y2),rw=Math.abs(x2-x1),rh=Math.abs(y2-y1); let r=Math.min(Math.min(rw,rh)/6, 12*k); r=Math.max(r, 5*k); if(!(r>2)) r=Math.max(4,5*k); const pts=cloudPolyline(rx,ry,rw,rh,r,6); if(pts.length>1){ const [x0,y0]=pts[0]; const dd=[]; let px=x0,py=y0; for(let i=1;i<pts.length;i++){ dd.push([pts[i][0]-px,pts[i][1]-py]); px=pts[i][0]; py=pts[i][1]; } doc.lines(dd,x0,y0,[1,1],'S',false); } }
     else if(a.type==='rect'){ const [x1,y1]=M(a.x,a.y),[x2,y2]=M(a.x+a.w,a.y+a.h); const rx=Math.min(x1,x2),ry=Math.min(y1,y2),rw=Math.abs(x2-x1),rh=Math.abs(y2-y1); doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.1})); doc.rect(rx,ry,rw,rh,'F'); doc.restoreGraphicsState(); doc.rect(rx,ry,rw,rh,'S'); if(f){const wft=Math.abs(a.w)*f,hft=Math.abs(a.h)*f,ar=wft*hft; vlabel(doc,fmtFeet(wft),rx+rw/2,ry-L(13)*0.7,false,L(13)); vlabel(doc,fmtFeet(hft),rx-L(13)*0.1,ry+rh/2,false,L(13)); vlabel(doc,fmtArea(ar)+fmtAcres(ar),rx+rw/2,ry+rh/2,true,L(13));} }
     else if(a.type==='circle'){ const [cx,cy]=M(a.cx,a.cy); const rr=a.r*k; doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.1})); doc.circle(cx,cy,rr,'F'); doc.restoreGraphicsState(); doc.circle(cx,cy,rr,'S'); if(f){const dia=a.r*2*f,ar=Math.PI*Math.pow(a.r*f,2); vlabel(doc,'\u2300 '+fmtFeet(dia),cx,cy-L(13)*0.7,false,L(13)); vlabel(doc,fmtArea(ar),cx,cy+L(13)*0.7,true,L(13));} }
     else if(a.type==='poly'){ if(a.pts.length>=2){ const [x0,y0]=M(a.pts[0][0],a.pts[0][1]); const d=[]; let px=x0,py=y0; for(let i=1;i<a.pts.length;i++){const [X,Y]=M(a.pts[i][0],a.pts[i][1]); d.push([X-px,Y-py]); px=X;py=Y;} if(a.closed){doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.1})); doc.lines(d,x0,y0,[1,1],'F',true); doc.restoreGraphicsState(); doc.lines(d,x0,y0,[1,1],'S',true);} else doc.lines(d,x0,y0,[1,1],'S',false); } if(a.closed&&f){const ar=Math.abs(shoelace(a.pts))*f*f; const c=centroid(a.pts); const [cx,cy]=M(c[0],c[1]); const per=perimeter(a.pts,true)*f; vlabel(doc,fmtArea(ar)+fmtAcres(ar),cx,cy-L(13)*0.7,true,L(13)); vlabel(doc,'P '+fmtFeet(per),cx,cy+L(13)*0.7,false,L(13));} }
@@ -1257,26 +1361,29 @@
   function drawCropTicks(doc,x,y,w,h){ doc.setDrawColor(120,120,120); doc.setLineWidth(0.4); const t=12; [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([cx,cy,sx,sy])=>{ doc.line(cx,cy,cx+sx*t,cy); doc.line(cx,cy,cx,cy+sy*t); }); }
   function stampFooter(doc, PW, PH, txt){ doc.setFont('helvetica','normal'); doc.setFontSize(7); const w=doc.getTextWidth(txt)+10; const x=PW-w-6, y=PH-15; doc.setFillColor(255,255,255); doc.setDrawColor(150,150,150); doc.setLineWidth(0.4); doc.rect(x,y,w,12,'FD'); doc.setTextColor(40,40,40); doc.text(txt,x+5,y+6,{baseline:'middle'}); }
 
-  // page-grid count for a given sheet + scale mode (no rendering)
-  function tileGrid(Wpt, Hpt, mode){
-    const land=Wpt>=Hpt; const PW=land?1296:864, PH=land?864:1296;
-    let k,m; if(mode==='fit'){m=36; k=Math.min((PW-2*m)/Wpt,(PH-2*m)/Hpt);} else {m=9; k=(mode==='half')?0.5:1;}
+  // page-grid count for a given sheet + scale mode + paper (no rendering)
+  function tileGrid(Wpt, Hpt, mode, paper){
+    paper = paper || PAPERS[scalePaper];
+    const land=Wpt>=Hpt; const PW=land?paper.long:paper.short, PH=land?paper.short:paper.long;
+    let k,m; if(mode==='fit'){m=Math.min(36, Math.min(PW,PH)*0.06); k=Math.min((PW-2*m)/Wpt,(PH-2*m)/Hpt);} else {m=9; k=(mode==='half')?0.5:1;}
     const availW=PW-2*m, availH=PH-2*m, Cw=Wpt*k, Ch=Hpt*k;
     const cols=Cw<=availW+0.01?1:Math.ceil((Cw-availW)/availW)+1;
     const rows=Ch<=availH+0.01?1:Math.ceil((Ch-availH)/availH)+1;
     return {land,PW,PH,k,m,availW,availH,Cw,Ch,cols,rows,total:cols*rows};
   }
 
-  // Build a to-scale 12x18 PDF for the current sheet. mode: 'fit' | 'half' | 'full'
+  // Build a to-scale PDF for the current sheet on the chosen paper. mode: 'fit' | 'half' | 'full'
   async function buildScaledPDF(mode){
     $("#scaleScrim").style.display="none"; $("#expScrim").style.display="none";
     try{
       await ensureJsPDF();
       const { jsPDF }=window.jspdf;
+      const paper = PAPERS[scalePaper];
+      const paperTag = scalePaper==="letter" ? "8x11" : "12x18";
       const n=page.num; const p=await pdfDoc.getPage(n);
       const base=p.getViewport({scale:1}); const Wpt=base.width, Hpt=base.height;
       const pd=pageCache[n]||{annotations:[],feetPerPt:null}; const annos=pd.annotations||[], fp=pd.feetPerPt;
-      const g=tileGrid(Wpt,Hpt,mode);
+      const g=tileGrid(Wpt,Hpt,mode,paper);
       const doc=new jsPDF({unit:'pt', format:[g.PW,g.PH], orientation:g.land?'l':'p'});
       const PWa=doc.internal.pageSize.getWidth(), PHa=doc.internal.pageSize.getHeight();
       const lbl = mode==='full'?'FULL SIZE 1:1' : mode==='half'?'HALF SIZE 1:2' : 'FIT TO SHEET';
@@ -1296,15 +1403,15 @@
           drawCropTicks(doc,dx,dy,dw,dh);
           const M=(x,y)=>[dx + x*g.k - tileX0, dy + y*g.k - tileY0];
           vectorAnnoLayer(doc, annos, fp, M, g.k, {x:dx,y:dy,w:dw,h:dh});
-          stampFooter(doc, PWa, PHa, (docName.replace(/\.pdf$/i,"")||"plan")+"  ·  "+lbl+(g.total>1?("  ·  col "+(c+1)+"/"+g.cols+"  row "+(r+1)+"/"+g.rows):"")+"  ·  page "+pageIdx+"/"+g.total+"  ·  print at 100%");
+          stampFooter(doc, PWa, PHa, (docName.replace(/\.pdf$/i,"")||"plan")+"  ·  "+paper.label+"  ·  "+lbl+(g.total>1?("  ·  col "+(c+1)+"/"+g.cols+"  row "+(r+1)+"/"+g.rows):"")+"  ·  page "+pageIdx+"/"+g.total+"  ·  print at 100%");
           if (pageIdx===1 && fp){ const fppp=fp/g.k; drawScaleBar(doc, dx+10, dy+dh-10, fppp, fppp*72); }
           await new Promise(res=>setTimeout(res,0));
         }
       }
       const suffix = mode==='full'?'1to1' : (mode==='half'?'half':'fit');
-      doc.save((docName.replace(/\.pdf$/i,"")||"plan")+"_p"+n+"_12x18_"+suffix+".pdf");
+      doc.save((docName.replace(/\.pdf$/i,"")||"plan")+"_p"+n+"_"+paperTag+"_"+suffix+".pdf");
       const what = mode==='full'?'full-size 1:1' : (mode==='half'?'half-size 1:2' : 'fit');
-      toast("12×18 "+what+" PDF ready · "+g.total+(g.total>1?" pages":" page"));
+      toast(paper.label+" "+what+" PDF ready · "+g.total+(g.total>1?" pages":" page"));
     }catch(err){ console.error(err); toast("Couldn't build the PDF — check your connection"); }
   }
 
@@ -1351,21 +1458,35 @@
     doc.setFontSize(7.5);
     doc.text('Plotted scale  1" = '+trimNum(ftPerInch)+"'    ·    print at 100% (no page scaling)", bx, by+h+10);
   }
-  // ---- scale-choice modal for 12x18 ----
-  async function openScaleModal(){
-    $("#expScrim").style.display="none";
-    $("#scaleScrim").style.display="flex";
+  // ---- scale-choice modal ----
+  function setPaper(which){
+    scalePaper = which;
+    const lb=$("#paperLetter"), tb=$("#paperTabloid");
+    if(lb) lb.classList.toggle("on", which==="letter");
+    if(tb) tb.classList.toggle("on", which==="tabloid");
+    refreshScaleHints();
+  }
+  async function refreshScaleHints(){
     const setHint=(id,t)=>{ const e=$(id); if(e) e.textContent=t; };
-    setHint("#scFitHint","…"); setHint("#scHalfHint","…"); setHint("#scFullHint","…");
+    const paper=PAPERS[scalePaper];
     try{
       const p=await pdfDoc.getPage(page.num); const base=p.getViewport({scale:1});
       const inW=(base.width/72), inH=(base.height/72);
-      setHint("#scSheet", "This sheet ≈ "+trimNum(inW)+"\" × "+trimNum(inH)+"\"");
-      const f=tileGrid(base.width,base.height,'fit'), h=tileGrid(base.width,base.height,'half'), fl=tileGrid(base.width,base.height,'full');
-      setHint("#scFitHint","1 page · sheet fit to 12×18"+ (cur.feetPerPt? " · with scale bar":""));
+      setHint("#scSheet", "This sheet ≈ "+trimNum(inW)+"\" × "+trimNum(inH)+"\"  ·  onto "+paper.label+"\"");
+      const h=tileGrid(base.width,base.height,'half',paper), fl=tileGrid(base.width,base.height,'full',paper);
+      setHint("#scFitHint","1 page · sheet fit to "+paper.label+(cur.feetPerPt? " · with scale bar":""));
       setHint("#scHalfHint","exactly 50% · "+h.total+(h.total>1?" pages to tile & tape":" page"));
       setHint("#scFullHint","exactly 1:1 · "+fl.total+(fl.total>1?" pages to tile & tape":" page"));
     }catch(_){ }
+  }
+  async function openScaleModal(){
+    $("#expScrim").style.display="none";
+    $("#scaleScrim").style.display="flex";
+    $("#scFitHint").textContent="…"; $("#scHalfHint").textContent="…"; $("#scFullHint").textContent="…";
+    const lb=$("#paperLetter"), tb=$("#paperTabloid");
+    if(lb) lb.classList.toggle("on", scalePaper==="letter");
+    if(tb) tb.classList.toggle("on", scalePaper==="tabloid");
+    refreshScaleHints();
   }
   // export modal buttons
   $("#expPNG").addEventListener("click", ()=>{ $("#expScrim").style.display="none"; exportPNG(); });
@@ -1373,6 +1494,8 @@
   $("#expPDF1218").addEventListener("click", openScaleModal);
   $("#expCancel").addEventListener("click", ()=>{ $("#expScrim").style.display="none"; });
   // scale modal buttons
+  $("#paperLetter").addEventListener("click", ()=>setPaper("letter"));
+  $("#paperTabloid").addEventListener("click", ()=>setPaper("tabloid"));
   $("#scFit").addEventListener("click", ()=>buildScaledPDF('fit'));
   $("#scHalf").addEventListener("click", ()=>buildScaledPDF('half'));
   $("#scFull").addEventListener("click", ()=>buildScaledPDF('full'));
@@ -1427,10 +1550,11 @@
     const t=$("#txtInput").value.trim(); if(!t){ $("#txtScrim").style.display="none"; return; }
     if (textEdit.a){ textEdit.a.text=t; }
     else { cur.annotations.push({type:"text", x:textEdit.px, y:textEdit.py, text:t, color, width:strokeW}); }
+    pushHistory();
     $("#txtScrim").style.display="none"; textEdit=null; renderAnno(); renderLive(); saveCurrentPage();
   });
   $("#txtCancel").addEventListener("click", ()=>{ $("#txtScrim").style.display="none"; textEdit=null; });
-  $("#txtDelete").addEventListener("click", ()=>{ if(textEdit&&textEdit.a){ const i=cur.annotations.indexOf(textEdit.a); if(i>=0)cur.annotations.splice(i,1); if(selected===textEdit.a){ selected=null; updateSelBar(); } } $("#txtScrim").style.display="none"; textEdit=null; renderAnno(); renderLive(); saveCurrentPage(); });
+  $("#txtDelete").addEventListener("click", ()=>{ if(textEdit&&textEdit.a){ const i=cur.annotations.indexOf(textEdit.a); if(i>=0)cur.annotations.splice(i,1); if(selected===textEdit.a){ selected=null; updateSelBar(); } pushHistory(); } $("#txtScrim").style.display="none"; textEdit=null; renderAnno(); renderLive(); saveCurrentPage(); });
 
   // ===================================================================
   //  Toolbar wiring
@@ -1441,6 +1565,7 @@
       else if (el.dataset.act){ doAction(el.dataset.act); }
     });
   });
+  updateUndoRedo();
   function setTool(t){
     if (polyDraft && t!=="poly") cancelPoly();
     if (t!=="select"){ selected=null; updateSelBar(); }
@@ -1449,12 +1574,16 @@
     updateHUD(null);
     renderLive();
     if (t==="select") toast("Tap a markup to select · drag to move · drag handles to resize");
+    else if (t==="dline") toast("Straight line · snaps to level / plumb / 45°");
+    else if (t==="highlight") toast("Highlighter · drag over what to emphasize");
+    else if (t==="cloud") toast("Revision cloud · drag a box around the area to flag");
   }
   function doAction(a){
     if (a==="open"){ fileInput.click(); }
     else if (a==="library"){ openLibrary(); }
-    else if (a==="undo"){ if(cur.annotations.length){ cur.annotations.pop(); selected=null; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage(); } }
-    else if (a==="clear"){ if(cur.annotations.length){ if(confirm("Clear all markups on this page?")){ cur.annotations=[]; selected=null; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage(); } } }
+    else if (a==="undo"){ undo(); }
+    else if (a==="redo"){ redo(); }
+    else if (a==="clear"){ if(cur.annotations.length){ if(confirm("Clear all markups on this page?")){ cur.annotations=[]; pushHistory(); selected=null; updateSelBar(); renderAnno(); renderLive(); saveCurrentPage(); } } }
     else if (a==="export"){ openExport(); }
   }
 
@@ -1462,11 +1591,11 @@
   const swWrap=$("#swatches");
   COLORS.forEach((c,i)=>{ const d=document.createElement("div"); d.className="sw"+(i===0?" active":""); d.style.background=c;
     if(c==="#FFFFFF") d.style.borderColor="rgba(0,0,0,.25)";
-    d.addEventListener("click",()=>{ color=c; document.querySelectorAll(".sw").forEach(x=>x.classList.remove("active")); d.classList.add("active"); if(selected){ selected.color=c; renderAnno(); renderLive(); saveCurrentPage(); } }); swWrap.appendChild(d); });
+    d.addEventListener("click",()=>{ color=c; document.querySelectorAll(".sw").forEach(x=>x.classList.remove("active")); d.classList.add("active"); if(selected){ selected.color=c; pushHistory(); renderAnno(); renderLive(); saveCurrentPage(); } }); swWrap.appendChild(d); });
   const wWrap=$("#widths");
   WIDTHS.forEach((w,i)=>{ const b=document.createElement("div"); b.className="wbtn"+(i===1?" active":"");
     const dot=document.createElement("div"); dot.className="dotw"; const s=4+i*3; dot.style.width=s+"px"; dot.style.height=s+"px"; b.appendChild(dot);
-    b.addEventListener("click",()=>{ strokeW=w; document.querySelectorAll(".wbtn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); if(selected){ selected.width=w; renderAnno(); renderLive(); saveCurrentPage(); } }); wWrap.appendChild(b); });
+    b.addEventListener("click",()=>{ strokeW=w; document.querySelectorAll(".wbtn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); if(selected){ selected.width=w; pushHistory(); renderAnno(); renderLive(); saveCurrentPage(); } }); wWrap.appendChild(b); });
 
   // pager
   $("#prevPage").addEventListener("click", ()=>gotoPage(page.num-1));
@@ -1597,9 +1726,31 @@
   window.addEventListener("resize", ()=>{
     sizeCanvases(); scheduleRender(); renderLive();
     clearTimeout(resizeTimer);
-    resizeTimer=setTimeout(async ()=>{ if(pdfDoc){ const z=view.zoom/fitZoom, cx=(stage.clientWidth/2-view.panX), cy=(stage.clientHeight/2-view.panY); await renderPage(false); /* keep zoom ratio */ } }, 350);
+    resizeTimer=setTimeout(async ()=>{ if(pdfDoc){ await renderPage(false, true); /* keep view, history & selection */ } }, 350);
   });
   window.addEventListener("orientationchange", ()=>setTimeout(()=>{ sizeCanvases(); if(pdfDoc){ fitPage(); scheduleRender(); renderLive(); } },300));
+
+  // ---- recover the canvas after iPadOS reclaims its GPU surface on background/resume ----
+  // (symptom: returning to the home-screen app shows a frozen / black area until reopened)
+  let wasHidden=false, reviving=false;
+  async function reviveView(){
+    if (reviving) return; reviving=true;
+    try{
+      try{ if (touches && touches.clear) touches.clear(); }catch(_){}
+      drawing=null; selDrag=null;
+      sizeCanvases();                                  // re-establish the canvas backing stores
+      drawPdf(); renderAnno(); renderLive();           // instant repaint from the existing bitmap
+      if (pdfDoc){ try{ await renderPage(false, true); }catch(_){ scheduleRender(); renderAnno(); renderLive(); } }
+      // second pass in case the window size settles a beat late on resume
+      setTimeout(()=>{ sizeCanvases(); if(pdfDoc) scheduleRender(); renderAnno(); renderLive(); }, 300);
+    } finally { reviving=false; }
+  }
+  document.addEventListener("visibilitychange", ()=>{
+    if (document.visibilityState==="hidden") wasHidden=true;
+    else if (document.visibilityState==="visible"){ reviveView(); wasHidden=false; }
+  });
+  window.addEventListener("pageshow", ()=>{ reviveView(); });
+  window.addEventListener("focus", ()=>{ if(wasHidden){ reviveView(); wasHidden=false; } });
 
   // prevent iOS gesture zoom on the document
   document.addEventListener("gesturestart", e=>e.preventDefault());
