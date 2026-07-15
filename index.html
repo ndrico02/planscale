@@ -233,6 +233,7 @@
   <div class="tool" data-tool="cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-1-7.9 5 5 0 0 1 9.6-1.6A3.5 3.5 0 0 1 18 18z"/></svg><span class="tip">Revision cloud</span></div>
   <div class="tool" data-tool="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 7 5 5 19 5 19 7"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="9" y1="19" x2="15" y2="19"/></svg><span class="tip">Text note</span></div>
   <div class="railsep"></div>
+  <div class="tool" data-tool="wo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="13" height="9" rx="2"/><path d="M18 4l.9 2.1L21 7l-2.1.9L18 10l-.9-2.1L15 7l2.1-.9z" fill="currentColor" stroke="none"/></svg><span class="tip">White-out (cover original drawing)</span></div>
   <div class="tool warn" data-tool="erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l7-7 6 6-5 5H8z"/><path d="M9 20h11"/></svg><span class="tip">Erase</span></div>
   <div class="tool" data-act="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="tip">Undo</span></div>
   <div class="tool" data-act="redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg><span class="tip">Redo</span></div>
@@ -344,10 +345,10 @@
     <ul class="help-list">
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6 12 12-6 6z"/></svg></span><div><b>Calibrate first.</b> Pick the Calibrate tool, draw a line along something of known length (a dimension string, a known wall), and enter the real feet & inches. Do this once per sheet.</div></li>
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg></span><div><b>Measure to scale.</b> Line, box, circle, and polygon tools read out live in feet-and-inches and square feet as you draw. Dimension labels sit beside the line (never on it) and stay a sensible size as you zoom in and out.</div></li>
-      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg></span><div><b>Straight line &amp; redlines.</b> The straight-line tool draws clean lines (no dimension) and snaps to level / plumb / 45° — great for drawing corrections. Add a revision cloud around an area to flag, and a highlighter to emphasize.</div></li>
+      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg></span><div><b>Straight line &amp; redlines.</b> The straight-line tool draws clean lines (no dimension) and snaps to level / plumb / 45° — great for drawing corrections. <b>White-out</b> covers original drawing content with a paper-white patch so you can re-draw on top. Add a revision cloud around an area to flag, and a highlighter to emphasize.</div></li>
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-1 4-2 7-5l8-8a2.1 2.1 0 0 0-3-3l-8 8c-3 3-4 4-5 7z"/></svg></span><div><b>Mark up.</b> Freehand ink (pressure-sensitive), arrows, and text notes for comments. <b>Undo</b> and <b>Redo</b> step through your changes on the page.</div></li>
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span><div><b>Navigate.</b> One finger pans, two fingers pinch-zoom. The Pencil always draws — rest your palm freely.</div></li>
-      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l6.5 16 2.3-6.2 6.2-2.3z"/></svg></span><div><b>Select &amp; edit.</b> Pick the Select tool, tap any markup to grab it, drag to move, or drag its handles to resize. Change its color or width from the top bar, or duplicate / delete it.</div></li>
+      <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l6.5 16 2.3-6.2 6.2-2.3z"/></svg></span><div><b>Select &amp; edit.</b> Pick the Select tool, tap any markup to grab it, drag to move, or drag its corner handles to resize. Boxes, clouds, and white-out patches have a <b>round handle above them — drag it to rotate</b> (it eases back to square angles). Change color or width from the top bar, or duplicate / delete.</div></li>
       <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/></svg></span><div><b>Export.</b> Save as a PNG, a full <b>annotated PDF</b> of every page, or a <b>to-scale PDF for 8.5×11 or 12×18 paper</b> with a printed scale bar — choose the paper size in the print dialog, and print at 100% / Actual Size to measure.</div></li>
     </ul>
     <div class="note">Add to Home Screen (Share menu in Safari) to launch full-screen like an app. Your documents and markups stay on this iPad.</div>
@@ -620,7 +621,9 @@
     const T = (x,y) => [x*vw.zoom + vw.panX, y*vw.zoom + vw.panY];
     const list = annos || cur.annotations;
     const f = (fp === undefined ? cur.feetPerPt : fp);
-    for (const a of list) drawAnno(ctx, a, T, vw.zoom, wscale, f, lscale);
+    // white-out patches always sit directly on the sheet, under every mark
+    for (const a of list) if (a.type==="wo") drawAnno(ctx, a, T, vw.zoom, wscale, f, lscale);
+    for (const a of list) if (a.type!=="wo") drawAnno(ctx, a, T, vw.zoom, wscale, f, lscale);
   }
 
   function rr(ctx,x,y,w,h,r){
@@ -658,6 +661,19 @@
     ctx.lineWidth = w;
     const f = (fp === undefined ? cur.feetPerPt : fp);
 
+    if (a.type === "wo"){
+      const rot=a.rot||0;
+      const [cx,cy]=T(a.x+a.w/2, a.y+a.h/2);
+      const rw=Math.abs(a.w)*zoom, rh=Math.abs(a.h)*zoom;
+      ctx.save();
+      ctx.translate(cx,cy); ctx.rotate(rot);
+      ctx.globalAlpha=1; ctx.fillStyle="#fff"; ctx.fillRect(-rw/2,-rh/2,rw,rh);
+      if (lscale !== undefined){ // on screen only (exports pass no lscale): hairline so you can find the patch
+        ctx.setLineDash([4,4]); ctx.lineWidth=1; ctx.strokeStyle="rgba(100,110,125,.35)"; ctx.strokeRect(-rw/2,-rh/2,rw,rh); ctx.setLineDash([]);
+      }
+      ctx.restore();
+      return;
+    }
     if (a.type === "ink"){
       ctx.save();
       if (a.hl){ ctx.globalAlpha = 0.30; ctx.lineWidth = (a.width || strokeW) * S * 4.5; }
@@ -694,23 +710,35 @@
       ctx.stroke();
     }
     else if (a.type === "cloud"){
-      const [x1,y1]=T(a.x,a.y), [x2,y2]=T(a.x+a.w, a.y+a.h);
-      const rx=Math.min(x1,x2), ry=Math.min(y1,y2), rw=Math.abs(x2-x1), rh=Math.abs(y2-y1);
-      const pts=cloudPolyline(rx,ry,rw,rh, cloudRadius(rw,rh,S), 8);
-      if (pts.length>1){ ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke(); }
+      const rot=a.rot||0;
+      const [cx,cy]=T(a.x+a.w/2, a.y+a.h/2);
+      const rw=Math.abs(a.w)*zoom, rh=Math.abs(a.h)*zoom;
+      const pts=cloudPolyline(-rw/2,-rh/2,rw,rh, cloudRadius(rw,rh,S), 8);
+      if (pts.length>1){
+        ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot);
+        ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke();
+        ctx.restore();
+      }
     }
     else if (a.type === "rect"){
-      const [x1,y1]=T(a.x,a.y), [x2,y2]=T(a.x+a.w, a.y+a.h);
-      const rx=Math.min(x1,x2), ry=Math.min(y1,y2), rw=Math.abs(x2-x1), rh=Math.abs(y2-y1);
-      ctx.strokeRect(rx,ry,rw,rh);
-      ctx.save(); ctx.globalAlpha = 0.10; ctx.fillRect(rx,ry,rw,rh); ctx.restore();
+      const rot=a.rot||0;
+      const [cx,cy]=T(a.x+a.w/2, a.y+a.h/2);
+      const rw=Math.abs(a.w)*zoom, rh=Math.abs(a.h)*zoom;
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot);
+      ctx.strokeRect(-rw/2,-rh/2,rw,rh);
+      ctx.globalAlpha = 0.10; ctx.fillRect(-rw/2,-rh/2,rw,rh);
+      ctx.restore();
+      const sn=Math.sin(rot), cs=Math.cos(rot);
       if (f){
         const wft = Math.abs(a.w)*f, hft = Math.abs(a.h)*f, area = wft*hft;
-        drawLabel(ctx, fmtFeet(wft), rx+rw/2, ry - 12*LS, false, LS);
-        drawLabel(ctx, fmtFeet(hft), rx - 2*LS, ry+rh/2, false, LS);
-        drawLabel(ctx, fmtArea(area)+fmtAcres(area), rx+rw/2, ry+rh/2, true, LS);
+        // width label floats off the top edge, height label off the left edge (both follow rotation)
+        const tmx=cx + sn*rh/2, tmy=cy - cs*rh/2;            // top-edge midpoint
+        drawLabel(ctx, fmtFeet(wft), tmx + sn*12*LS, tmy - cs*12*LS, false, LS);
+        const lmx=cx - cs*rw/2, lmy=cy - sn*rw/2;            // left-edge midpoint
+        drawLabel(ctx, fmtFeet(hft), lmx - cs*2*LS, lmy - sn*2*LS, false, LS);
+        drawLabel(ctx, fmtArea(area)+fmtAcres(area), cx, cy, true, LS);
       } else {
-        drawLabel(ctx, "(set scale)", rx+rw/2, ry+rh/2, true, LS);
+        drawLabel(ctx, "(set scale)", cx, cy, true, LS);
       }
     }
     else if (a.type === "circle"){
@@ -812,6 +840,16 @@
   }
   function cloudRadius(w,h,unit){ let r=Math.min(Math.abs(w),Math.abs(h))/6; r=Math.max(7*unit, Math.min(r, 16*unit)); return (r>2)?r:Math.max(4,7*unit); }
 
+  // ---- rotation helpers for box-type annotations (rect / cloud / white-out) ----
+  function rotPt(px,py,cx,cy,ang){ const s=Math.sin(ang), c=Math.cos(ang); const dx=px-cx, dy=py-cy; return [cx + dx*c - dy*s, cy + dx*s + dy*c]; }
+  function boxCornersSrc(a){ const rot=a.rot||0; const cx=a.x+a.w/2, cy=a.y+a.h/2;
+    return [[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]].map(p=>rotPt(p[0],p[1],cx,cy,rot)); }
+  function boxCornersScreen(a){ return boxCornersSrc(a).map(p=>toScreen(p[0],p[1])); }
+  function insideBox(a,sx,sy){ const rot=a.rot||0; const [cx,cy]=toScreen(a.x+a.w/2, a.y+a.h/2);
+    const c=Math.cos(-rot), s=Math.sin(-rot); const dx=sx-cx, dy=sy-cy;
+    const lx=dx*c - dy*s, ly=dx*s + dy*c;
+    return Math.abs(lx) <= Math.abs(a.w)*view.zoom/2 && Math.abs(ly) <= Math.abs(a.h)*view.zoom/2; }
+
   // ===================================================================
   //  Live drawing layer
   // ===================================================================
@@ -845,7 +883,7 @@
       hudK.textContent="Circle";
       hudBig.textContent = fp ? ("⌀ "+fmtFeet(a.r*2*fp)) : "set scale";
       hudSub.textContent = fp ? fmtArea(Math.PI*Math.pow(a.r*fp,2)) : "";
-    } else if (a.type==="arrow" || a.type==="ink" || a.type==="dline" || a.type==="cloud"){
+    } else if (a.type==="arrow" || a.type==="ink" || a.type==="dline" || a.type==="cloud" || a.type==="wo"){
       hud.style.display="none";
     }
   }
@@ -1011,6 +1049,8 @@
       drawing={type:"rect", x:px,y:py,w:0,h:0, _ox:px,_oy:py, color, width:strokeW};
     } else if (tool==="cloud"){
       drawing={type:"cloud", x:px,y:py,w:0,h:0, _ox:px,_oy:py, color, width:strokeW};
+    } else if (tool==="wo"){
+      drawing={type:"wo", x:px,y:py,w:0,h:0, _ox:px,_oy:py};
     } else if (tool==="circle"){
       drawing={type:"circle", cx:px,cy:py,r:0, color, width:strokeW};
     }
@@ -1031,7 +1071,7 @@
       drawing.x2=px; drawing.y2=py;
     } else if (drawing.type==="dline"){
       drawing.x2=px; drawing.y2=py; applyOrtho(drawing);
-    } else if (drawing.type==="rect"||drawing.type==="cloud"){
+    } else if (drawing.type==="rect"||drawing.type==="cloud"||drawing.type==="wo"){
       drawing.x=Math.min(drawing._ox,px); drawing.y=Math.min(drawing._oy,py);
       drawing.w=Math.abs(px-drawing._ox); drawing.h=Math.abs(py-drawing._oy);
     } else if (drawing.type==="circle"){
@@ -1069,7 +1109,7 @@
     // discard trivial shapes
     let keep=true;
     if (d.type==="line"||d.type==="arrow"||d.type==="dline"){ if (Math.hypot(d.x2-d.x1,d.y2-d.y1)<4) keep=false; }
-    if (d.type==="rect"||d.type==="cloud"){ if (d.w<3||d.h<3) keep=false; }
+    if (d.type==="rect"||d.type==="cloud"||d.type==="wo"){ if (d.w<3||d.h<3) keep=false; }
     if (d.type==="circle"){ if (d.r<3) keep=false; }
     if (d.type==="ink"){ if (d.pts.length<2) keep=false; }
     if (keep){ delete d._ox; delete d._oy; cur.annotations.push(d); pushHistory(); renderAnno(); saveCurrentPage(); }
@@ -1096,8 +1136,10 @@
       const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2); return distToSeg(sx,sy,x1,y1,x2,y2);
     }
     if (a.type==="ink"){ let m=1e9; for(let i=1;i<a.pts.length;i++){ const [x1,y1]=toScreen(a.pts[i-1][0],a.pts[i-1][1]),[x2,y2]=toScreen(a.pts[i][0],a.pts[i][1]); m=Math.min(m,distToSeg(sx,sy,x1,y1,x2,y2)); } return m; }
-    if (a.type==="rect"||a.type==="cloud"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
-      const e=[[x1,y1,x2,y1],[x2,y1,x2,y2],[x2,y2,x1,y2],[x1,y2,x1,y1]]; let m=1e9; e.forEach(s=>m=Math.min(m,distToSeg(sx,sy,s[0],s[1],s[2],s[3]))); return m; }
+    if (a.type==="wo"){ if (insideBox(a,sx,sy)) return 0;
+      const P=boxCornersScreen(a); let m=1e9; for(let i=0;i<4;i++){ const p=P[i],q=P[(i+1)%4]; m=Math.min(m,distToSeg(sx,sy,p[0],p[1],q[0],q[1])); } return m; }
+    if (a.type==="rect"||a.type==="cloud"){ const P=boxCornersScreen(a);
+      let m=1e9; for(let i=0;i<4;i++){ const p=P[i],q=P[(i+1)%4]; m=Math.min(m,distToSeg(sx,sy,p[0],p[1],q[0],q[1])); } return m; }
     if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); return Math.abs(Math.hypot(sx-cx,sy-cy)-a.r*view.zoom); }
     if (a.type==="poly"){ let m=1e9; const n=a.pts.length; for(let i=0;i<n;i++){ const p=a.pts[i],q=a.pts[(i+1)%n]; const [x1,y1]=toScreen(p[0],p[1]),[x2,y2]=toScreen(q[0],q[1]); m=Math.min(m,distToSeg(sx,sy,x1,y1,x2,y2)); } return m; }
     if (a.type==="text"){ const [x,y]=toScreen(a.x,a.y); return Math.hypot(sx-x,sy-y) - 6; }
@@ -1135,8 +1177,7 @@
     return null;
   }
   function insideAnno(a,sx,sy){
-    if (a.type==="rect"||a.type==="cloud"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
-      return sx>=Math.min(x1,x2)&&sx<=Math.max(x1,x2)&&sy>=Math.min(y1,y2)&&sy<=Math.max(y1,y2); }
+    if (a.type==="rect"||a.type==="cloud"||a.type==="wo"){ return insideBox(a,sx,sy); }
     if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); return Math.hypot(sx-cx,sy-cy)<=a.r*view.zoom; }
     if (a.type==="poly" && a.closed){ return pointInPoly(sx,sy,a.pts.map(p=>toScreen(p[0],p[1]))); }
     if (a.type==="text"){ const b=textBoxScreen(a); return b && sx>=b.bx&&sx<=b.bx+b.bw&&sy>=b.by&&sy<=b.by+b.bh; }
@@ -1162,8 +1203,12 @@
     const H=[];
     if (a.type==="line"||a.type==="arrow"||a.type==="dline"){ const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2);
       H.push({x:x1,y:y1,role:"end",idx:0},{x:x2,y:y2,role:"end",idx:1}); }
-    else if (a.type==="rect"||a.type==="cloud"){ const c=[[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]];
-      c.forEach((p,i)=>{ const [sx,sy]=toScreen(p[0],p[1]); H.push({x:sx,y:sy,role:"corner",idx:i}); }); }
+    else if (a.type==="rect"||a.type==="cloud"||a.type==="wo"){
+      boxCornersScreen(a).forEach((p,i)=> H.push({x:p[0],y:p[1],role:"corner",idx:i}));
+      const rot=a.rot||0; const [cx,cy]=toScreen(a.x+a.w/2, a.y+a.h/2);
+      const hd=Math.abs(a.h)*view.zoom/2 + 30;
+      H.push({x:cx + Math.sin(rot)*hd, y:cy - Math.cos(rot)*hd, role:"rotate", idx:0});
+    }
     else if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); H.push({x:cx,y:cy,role:"center",idx:0});
       const [rx,ry]=toScreen(a.cx+a.r,a.cy); H.push({x:rx,y:ry,role:"radius",idx:1}); }
     else if (a.type==="poly"){ a.pts.forEach((p,i)=>{ const [sx,sy]=toScreen(p[0],p[1]); H.push({x:sx,y:sy,role:"vertex",idx:i}); }); }
@@ -1181,7 +1226,15 @@
   }
   function startHandleDrag(a,h,sx,sy,e){
     const d={pid:e.pointerId, isPen:e.pointerType!=="touch", kind:h.role, idx:h.idx};
-    if (h.role==="corner"){ const opp=[[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]][(h.idx+2)%4]; d.anchor=[opp[0],opp[1]]; }
+    if (h.role==="corner"){
+      if (a.type==="rect"||a.type==="cloud"||a.type==="wo"){
+        const opp=boxCornersSrc(a)[(h.idx+2)%4];      // fixed corner, in rotated (world) position
+        d.anchor=[opp[0],opp[1]]; d.rot=a.rot||0;
+      } else {
+        const opp=[[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]][(h.idx+2)%4]; d.anchor=[opp[0],opp[1]];
+      }
+    }
+    if (h.role==="rotate"){ d.center=[a.x+a.w/2, a.y+a.h/2]; }
     if (h.role==="center"){ d.kind="move"; const [px,py]=toPt(sx,sy); d.lastPt=[px,py]; }
     return d;
   }
@@ -1191,16 +1244,37 @@
     else if (d.kind==="end"){ if (d.idx===0){ a.x1=px; a.y1=py; } else { a.x2=px; a.y2=py; } }
     else if (d.kind==="vertex"){ a.pts[d.idx]=[px,py]; }
     else if (d.kind==="radius"){ a.r=Math.max(1,Math.hypot(px-a.cx,py-a.cy)); }
-    else if (d.kind==="corner"){ const ax=d.anchor[0], ay=d.anchor[1]; a.x=Math.min(ax,px); a.y=Math.min(ay,py); a.w=Math.abs(px-ax); a.h=Math.abs(py-ay); }
+    else if (d.kind==="rotate"){
+      const cx=d.center[0], cy=d.center[1];
+      let ang = Math.atan2(py-cy, px-cx) + Math.PI/2;   // handle rides the top edge
+      const step=Math.PI/4, snapped=Math.round(ang/step)*step;
+      if (Math.abs(((ang-snapped+Math.PI)%(2*Math.PI))-Math.PI) < 0.06) ang=snapped;  // ease back to square
+      a.rot = ang;
+      const deg=((ang*180/Math.PI)%360+360)%360;
+      hud.style.display="flex"; hudK.textContent="Rotate"; hudBig.textContent=(Math.round(deg*10)/10)+"°"; hudSub.textContent="";
+    }
+    else if (d.kind==="corner"){
+      if (d.rot !== undefined){
+        const rot=d.rot, ax=d.anchor[0], ay=d.anchor[1];
+        const c=Math.cos(-rot), s=Math.sin(-rot);
+        const vx=(px-ax)*c - (py-ay)*s, vy=(px-ax)*s + (py-ay)*c;   // drag vector in the box's own frame
+        a.w=Math.abs(vx); a.h=Math.abs(vy);
+        const c2=Math.cos(rot), s2=Math.sin(rot);
+        const cxw=ax + (vx/2)*c2 - (vy/2)*s2, cyw=ay + (vx/2)*s2 + (vy/2)*c2;  // new center in world
+        a.x=cxw - a.w/2; a.y=cyw - a.h/2;
+      } else {
+        const ax=d.anchor[0], ay=d.anchor[1]; a.x=Math.min(ax,px); a.y=Math.min(ay,py); a.w=Math.abs(px-ax); a.h=Math.abs(py-ay);
+      }
+    }
   }
   function finalizeSelDrag(){
     const a=selected; if (!a) return;
-    if (a.type==="rect"||a.type==="cloud"){ if (a.w<2) a.w=2; if (a.h<2) a.h=2; }
+    if (a.type==="rect"||a.type==="cloud"||a.type==="wo"){ if (a.w<2) a.w=2; if (a.h<2) a.h=2; }
     if (a.type==="circle"){ if (a.r<1) a.r=1; }
   }
   function translateAnno(a,dx,dy){
     if (a.type==="line"||a.type==="arrow"||a.type==="calibrate"||a.type==="dline"){ a.x1+=dx; a.y1+=dy; a.x2+=dx; a.y2+=dy; }
-    else if (a.type==="rect"||a.type==="cloud"){ a.x+=dx; a.y+=dy; }
+    else if (a.type==="rect"||a.type==="cloud"||a.type==="wo"){ a.x+=dx; a.y+=dy; }
     else if (a.type==="circle"){ a.cx+=dx; a.cy+=dy; }
     else if (a.type==="poly"||a.type==="ink"){ a.pts=a.pts.map(p=>[p[0]+dx,p[1]+dy]); }
     else if (a.type==="text"){ a.x+=dx; a.y+=dy; }
@@ -1210,8 +1284,17 @@
     ctx.save();
     const cyan="#3DBDD0";
     ctx.setLineDash([6,4]); ctx.lineWidth=1.5; ctx.strokeStyle=cyan;
-    if (a.type==="rect"||a.type==="cloud"){ const [x1,y1]=toScreen(a.x,a.y),[x2,y2]=toScreen(a.x+a.w,a.y+a.h);
-      ctx.strokeRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1)); }
+    if (a.type==="rect"||a.type==="cloud"||a.type==="wo"){
+      const P=boxCornersScreen(a);
+      ctx.beginPath(); P.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke();
+      // stem from the top edge out to the rotation grip
+      const rot=a.rot||0; const [cx,cy]=toScreen(a.x+a.w/2, a.y+a.h/2);
+      const h2=Math.abs(a.h)*view.zoom/2, hd=h2+30;
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.sin(rot)*h2, cy-Math.cos(rot)*h2);
+      ctx.lineTo(cx+Math.sin(rot)*hd, cy-Math.cos(rot)*hd);
+      ctx.stroke();
+    }
     else if (a.type==="circle"){ const [cx,cy]=toScreen(a.cx,a.cy); ctx.beginPath(); ctx.arc(cx,cy,a.r*view.zoom,0,Math.PI*2); ctx.stroke(); }
     else if (a.type==="poly"){ ctx.beginPath(); a.pts.forEach((p,i)=>{ const [sx,sy]=toScreen(p[0],p[1]); i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy); }); if (a.closed) ctx.closePath(); ctx.stroke(); }
     else if (a.type==="line"||a.type==="arrow"||a.type==="dline"){ const [x1,y1]=toScreen(a.x1,a.y1),[x2,y2]=toScreen(a.x2,a.y2); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
@@ -1221,7 +1304,7 @@
     const hs=getHandlesScreen(a);
     hs.forEach(h=>{
       ctx.beginPath();
-      if (h.role==="radius"||h.role==="center"||h.role==="anchor") ctx.arc(h.x,h.y,6,0,Math.PI*2);
+      if (h.role==="radius"||h.role==="center"||h.role==="anchor"||h.role==="rotate") ctx.arc(h.x,h.y,h.role==="rotate"?7:6,0,Math.PI*2);
       else ctx.rect(h.x-5,h.y-5,10,10);
       ctx.fillStyle="#0E1116"; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle=cyan; ctx.stroke();
     });
@@ -1268,7 +1351,7 @@
   }
   function selectPointerUp(e){
     if (e.pointerType==="touch"){ touches.delete(e.pointerId); }
-    if (selDrag && selDrag.pid===e.pointerId){ finalizeSelDrag(); selDrag=null; pushHistory(); saveCurrentPage(); renderAnno(); renderLive(); resetGestureRef(); return; }
+    if (selDrag && selDrag.pid===e.pointerId){ finalizeSelDrag(); selDrag=null; pushHistory(); saveCurrentPage(); renderAnno(); renderLive(); updateHUD(null); resetGestureRef(); return; }
     if (selPanning) selPanning=false;
     if (selMaybeDeselect){
       const [sx,sy]=pointerPos(e);
@@ -1341,12 +1424,18 @@
     doc.setLineWidth(wpt); doc.setLineCap('round'); doc.setLineJoin('round');
     const col=a.color||'#E5484D'; vColor(doc,col,'d'); vColor(doc,col,'f');
     const f=fp; const L=b=>Math.max(7,b*k);
+    if(a.type==='wo'){ const P=boxCornersSrc(a).map(p=>M(p[0],p[1])); doc.setFillColor(255,255,255); const [x0,y0]=P[0]; const dd=[]; let px=x0,py=y0; for(let i=1;i<4;i++){ dd.push([P[i][0]-px,P[i][1]-py]); px=P[i][0]; py=P[i][1]; } doc.lines(dd,x0,y0,[1,1],'F',true); return; }
     if(a.type==='ink'){ if(a.pts.length<2)return; const [x0,y0]=M(a.pts[0][0],a.pts[0][1]); const d=[]; let px=x0,py=y0; for(let i=1;i<a.pts.length;i++){const [X,Y]=M(a.pts[i][0],a.pts[i][1]); d.push([X-px,Y-py]); px=X;py=Y;} if(a.hl){ doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.30})); doc.setLineWidth(Math.max(1,(a.width||3.5)*k*4.5)); doc.lines(d,x0,y0,[1,1],'S',false); doc.restoreGraphicsState(); doc.setLineWidth(wpt); } else { doc.lines(d,x0,y0,[1,1],'S',false); } }
     else if(a.type==='dline'){ const [x1,y1]=M(a.x1,a.y1),[x2,y2]=M(a.x2,a.y2); doc.line(x1,y1,x2,y2); }
     else if(a.type==='line'){ const [x1,y1]=M(a.x1,a.y1),[x2,y2]=M(a.x2,a.y2); doc.line(x1,y1,x2,y2); if(f){const dp=Math.hypot(a.x2-a.x1,a.y2-a.y1); vlabel(doc,fmtFeet(dp*f),(x1+x2)/2,(y1+y2)/2-L(13)*0.9,false,L(13));} }
     else if(a.type==='arrow'){ const [x1,y1]=M(a.x1,a.y1),[x2,y2]=M(a.x2,a.y2); doc.line(x1,y1,x2,y2); const ang=Math.atan2(y2-y1,x2-x1),hl=10*k+wpt*1.5; doc.line(x2,y2,x2-hl*Math.cos(ang-0.4),y2-hl*Math.sin(ang-0.4)); doc.line(x2,y2,x2-hl*Math.cos(ang+0.4),y2-hl*Math.sin(ang+0.4)); }
-    else if(a.type==='cloud'){ const [x1,y1]=M(a.x,a.y),[x2,y2]=M(a.x+a.w,a.y+a.h); const rx=Math.min(x1,x2),ry=Math.min(y1,y2),rw=Math.abs(x2-x1),rh=Math.abs(y2-y1); let r=Math.min(Math.min(rw,rh)/6, 12*k); r=Math.max(r, 5*k); if(!(r>2)) r=Math.max(4,5*k); const pts=cloudPolyline(rx,ry,rw,rh,r,6); if(pts.length>1){ const [x0,y0]=pts[0]; const dd=[]; let px=x0,py=y0; for(let i=1;i<pts.length;i++){ dd.push([pts[i][0]-px,pts[i][1]-py]); px=pts[i][0]; py=pts[i][1]; } doc.lines(dd,x0,y0,[1,1],'S',false); } }
-    else if(a.type==='rect'){ const [x1,y1]=M(a.x,a.y),[x2,y2]=M(a.x+a.w,a.y+a.h); const rx=Math.min(x1,x2),ry=Math.min(y1,y2),rw=Math.abs(x2-x1),rh=Math.abs(y2-y1); doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.1})); doc.rect(rx,ry,rw,rh,'F'); doc.restoreGraphicsState(); doc.rect(rx,ry,rw,rh,'S'); if(f){const wft=Math.abs(a.w)*f,hft=Math.abs(a.h)*f,ar=wft*hft; vlabel(doc,fmtFeet(wft),rx+rw/2,ry-L(13)*0.7,false,L(13)); vlabel(doc,fmtFeet(hft),rx-L(13)*0.1,ry+rh/2,false,L(13)); vlabel(doc,fmtArea(ar)+fmtAcres(ar),rx+rw/2,ry+rh/2,true,L(13));} }
+    else if(a.type==='cloud'){ const rot=a.rot||0; const scx=a.x+a.w/2, scy=a.y+a.h/2; const rwS=Math.abs(a.w)*k, rhS=Math.abs(a.h)*k; let r=Math.min(Math.min(rwS,rhS)/6, 12*k); r=Math.max(r, 5*k); if(!(r>2)) r=Math.max(4,5*k); const loc=cloudPolyline(-Math.abs(a.w)/2,-Math.abs(a.h)/2,Math.abs(a.w),Math.abs(a.h), r/k, 6); const pts=loc.map(p=>{ const [wx,wy]=rotPt(scx+p[0], scy+p[1], scx, scy, rot); return M(wx,wy); }); if(pts.length>1){ const [x0,y0]=pts[0]; const dd=[]; let px=x0,py=y0; for(let i=1;i<pts.length;i++){ dd.push([pts[i][0]-px,pts[i][1]-py]); px=pts[i][0]; py=pts[i][1]; } doc.lines(dd,x0,y0,[1,1],'S',true); } }
+    else if(a.type==='rect'){ const rot=a.rot||0; const P=boxCornersSrc(a).map(p=>M(p[0],p[1])); const [x0,y0]=P[0]; const dd=[]; let px=x0,py=y0; for(let i=1;i<4;i++){ dd.push([P[i][0]-px,P[i][1]-py]); px=P[i][0]; py=P[i][1]; }
+      doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.1})); doc.lines(dd,x0,y0,[1,1],'F',true); doc.restoreGraphicsState(); doc.lines(dd,x0,y0,[1,1],'S',true);
+      if(f){const wft=Math.abs(a.w)*f,hft=Math.abs(a.h)*f,ar=wft*hft; const [cx,cy]=M(a.x+a.w/2,a.y+a.h/2); const sn=Math.sin(rot),cs=Math.cos(rot); const rw=Math.abs(a.w)*k, rh=Math.abs(a.h)*k;
+        vlabel(doc,fmtFeet(wft), cx+sn*(rh/2+L(13)*0.7), cy-cs*(rh/2+L(13)*0.7), false, L(13));
+        vlabel(doc,fmtFeet(hft), cx-cs*(rw/2+L(13)*0.1), cy-sn*(rw/2+L(13)*0.1), false, L(13));
+        vlabel(doc,fmtArea(ar)+fmtAcres(ar), cx, cy, true, L(13));} }
     else if(a.type==='circle'){ const [cx,cy]=M(a.cx,a.cy); const rr=a.r*k; doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.1})); doc.circle(cx,cy,rr,'F'); doc.restoreGraphicsState(); doc.circle(cx,cy,rr,'S'); if(f){const dia=a.r*2*f,ar=Math.PI*Math.pow(a.r*f,2); vlabel(doc,'\u2300 '+fmtFeet(dia),cx,cy-L(13)*0.7,false,L(13)); vlabel(doc,fmtArea(ar),cx,cy+L(13)*0.7,true,L(13));} }
     else if(a.type==='poly'){ if(a.pts.length>=2){ const [x0,y0]=M(a.pts[0][0],a.pts[0][1]); const d=[]; let px=x0,py=y0; for(let i=1;i<a.pts.length;i++){const [X,Y]=M(a.pts[i][0],a.pts[i][1]); d.push([X-px,Y-py]); px=X;py=Y;} if(a.closed){doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.1})); doc.lines(d,x0,y0,[1,1],'F',true); doc.restoreGraphicsState(); doc.lines(d,x0,y0,[1,1],'S',true);} else doc.lines(d,x0,y0,[1,1],'S',false); } if(a.closed&&f){const ar=Math.abs(shoelace(a.pts))*f*f; const c=centroid(a.pts); const [cx,cy]=M(c[0],c[1]); const per=perimeter(a.pts,true)*f; vlabel(doc,fmtArea(ar)+fmtAcres(ar),cx,cy-L(13)*0.7,true,L(13)); vlabel(doc,'P '+fmtFeet(per),cx,cy+L(13)*0.7,false,L(13));} }
     else if(a.type==='text'){ const [x,y]=M(a.x,a.y); const fs=L(14); doc.setFont('helvetica','normal'); doc.setFontSize(fs); const lines=(a.text||'').split('\n'); let mw=0; lines.forEach(l=>mw=Math.max(mw,doc.getTextWidth(l))); const padX=fs*0.7,padY=fs*0.55,lh=fs*1.32; const bw=mw+padX*2,bh=lines.length*lh+padY*2; const bx=x+fs*0.7,by=y-bh-fs*0.4; const r=Math.min(6,fs*0.5); doc.circle(x,y,Math.max(1.2,fs*0.18),'F'); doc.setFillColor(20,24,31); doc.saveGraphicsState(); doc.setGState(new doc.GState({opacity:0.95})); doc.roundedRect(bx,by,bw,bh,r,r,'F'); doc.restoreGraphicsState(); vColor(doc,col,'d'); doc.setLineWidth(Math.max(0.5,0.9*k)); doc.roundedRect(bx,by,bw,bh,r,r,'S'); doc.setTextColor(255,255,255); lines.forEach((l,i)=>doc.text(l,bx+padX,by+padY+i*lh,{baseline:'top'})); }
@@ -1355,7 +1444,8 @@
     if(!annos||!annos.length) return;
     doc.saveGraphicsState();
     doc.rect(clip.x,clip.y,clip.w,clip.h,null); doc.clip(); doc.discardPath();
-    for(const a of annos) drawVectorAnno(doc,a,M,k,fp);
+    for(const a of annos) if(a.type==='wo') drawVectorAnno(doc,a,M,k,fp);
+    for(const a of annos) if(a.type!=='wo') drawVectorAnno(doc,a,M,k,fp);
     doc.restoreGraphicsState();
   }
   function drawCropTicks(doc,x,y,w,h){ doc.setDrawColor(120,120,120); doc.setLineWidth(0.4); const t=12; [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([cx,cy,sx,sy])=>{ doc.line(cx,cy,cx+sx*t,cy); doc.line(cx,cy,cx,cy+sy*t); }); }
@@ -1573,10 +1663,11 @@
     document.querySelectorAll("#rail .tool").forEach(e=>e.classList.toggle("active", e.dataset.tool===t));
     updateHUD(null);
     renderLive();
-    if (t==="select") toast("Tap a markup to select · drag to move · drag handles to resize");
+    if (t==="select") toast("Tap a markup · drag to move · corners resize · round handle rotates");
     else if (t==="dline") toast("Straight line · snaps to level / plumb / 45°");
     else if (t==="highlight") toast("Highlighter · drag over what to emphasize");
     else if (t==="cloud") toast("Revision cloud · drag a box around the area to flag");
+    else if (t==="wo") toast("White-out · drag over original drawing to cover it — then mark on top");
   }
   function doAction(a){
     if (a==="open"){ fileInput.click(); }
